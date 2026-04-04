@@ -17,8 +17,11 @@
   "dependencies": {
     "bootstrap": "5.3.8",
     "bootstrap-icons": "^1.13.1",
+    "reflect-metadata": "^0.2.2",
+    "tsyringe": "^4.10.0",
     "vue": "^3.5.29",
-    "vue-router": "^5.0.3"
+    "vue-router": "^5.0.3",
+    "vue-sonner": "^2.0.9"
   },
   "devDependencies": {
     "@tsconfig/node24": "^24.0.4",

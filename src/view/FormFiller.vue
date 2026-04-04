@@ -1,17 +1,56 @@
 <script lang="ts" setup>
-import { formulario } from '@/dtos/inputTest'
+import FormService from '@/services/form.service';
+import { container } from 'tsyringe';
+import { reactive } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { toast } from 'vue-sonner';
+
+const $route = useRoute();
+const $router = useRouter();
+
+const formService = container.resolve(FormService);
+
+const form = formService.getFormWithId($route.params.reporteId);
+
+if (!form) {
+  toast.error("The form doesn't exists");
+  $router.back();
+}
+
+const formRef = reactive(form!);
+
+function saveResponse(event: SubmitEvent) {
+  const target = event.target as HTMLFormElement;
+  const formData = new FormData(target);
+
+  const plainObject = Object.fromEntries(formData.entries());
+
+  formService.saveResponse(form!.id, plainObject);
+  toast.success('Respuesta guardada de manera correcta');
+  $router.push({
+    name: 'home',
+  });
+}
 </script>
 
 <template>
-  <form id="formulario">
-    <div v-for="section of formulario">
+  <h1>{{ formRef.structure.name }}</h1>
+
+  <form id="formulario" @submit.prevent="saveResponse">
+    <div v-for="section of formRef.structure.sections">
       <h3>{{ section.header }}</h3>
-      <label v-for="input of section.fields">
+      <label v-for="input of section.fields" class="form-label">
         {{ input.label }}
         <b v-if="input.required == true">(Requerido)</b>
-        <input :type="input.type" :required="input.required" />
+        <input
+          class="form-control"
+          :type="input.type"
+          :required="input.required"
+          :name="input.uuid"
+        />
       </label>
     </div>
   </form>
-  <button form="formulario">Guardar formulario</button>
+
+  <button form="formulario" class="btn btn-primary">Guardar respuesta</button>
 </template>

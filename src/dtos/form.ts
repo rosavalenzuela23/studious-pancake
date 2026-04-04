@@ -1,18 +1,30 @@
 type FormInput = {
-  required: boolean
-  label: string
-  type: 'text' | 'textarea' | 'select' | 'checkbox' | 'radio' | 'date' | 'time'
-}
+  required: boolean;
+  label: string;
+  type: 'input' | 'textarea' | 'select' | 'checkbox' | 'radio' | 'date' | 'time';
+  uuid: string;
+};
 
 type FormSection = {
-  header: string
+  header: string;
   fields: {
-    [key in `$${number}`]: FormInput
-  }
-}
+    [key in `$${number}`]: FormInput;
+  };
+};
+
+type DynamicSections = {
+  [key in `$${number}`]: FormSection;
+};
 
 type FormStructure = {
-  [key in `$${number}`]: FormSection
-}
+  name: string;
+  sections: DynamicSections;
+};
 
-export type { FormStructure, FormInput, FormSection }
+type FormModel = {
+  id: string;
+  structure: FormStructure;
+  responses?: any[];
+};
+
+export type { DynamicSections, FormInput, FormModel, FormSection, FormStructure };

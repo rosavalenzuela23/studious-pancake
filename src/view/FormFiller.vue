@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import FormService from '@/services/form.service';
+import HasherService from '@/services/hasher.service';
 import { container } from 'tsyringe';
 import { reactive } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
@@ -9,6 +10,7 @@ const $route = useRoute();
 const $router = useRouter();
 
 const formService = container.resolve(FormService);
+const hashService = container.resolve(HasherService);
 
 const form = formService.getFormWithId($route.params.reporteId);
 
@@ -19,11 +21,16 @@ if (!form) {
 
 const formRef = reactive(form!);
 
-function saveResponse(event: SubmitEvent) {
+async function saveResponse(event: SubmitEvent) {
   const target = event.target as HTMLFormElement;
   const formData = new FormData(target);
 
   const plainObject = Object.fromEntries(formData.entries());
+
+  plainObject.id = await hashService.getHash({
+    uuid: crypto.randomUUID(),
+    date: new Date(),
+  });
 
   formService.saveResponse(form!.id, plainObject);
   toast.success('Respuesta guardada de manera correcta');

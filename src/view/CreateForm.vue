@@ -4,10 +4,12 @@ import SectionComponent from '@/componets/SectionComponent.vue';
 import type { FormStructure } from '@/dtos/form';
 import FormService from '@/services/form.service';
 import HasherService from '@/services/hasher.service';
+import { useToast } from '@rosadorito/vue-toast';
 import { container } from 'tsyringe';
 import { reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { toast } from 'vue-sonner';
+
+const $toast = useToast();
 
 const formState = reactive({
   sections: {},
@@ -28,7 +30,7 @@ function addSection() {
   formState.sections[sectionKey] = ref(null);
 }
 
-async function showResult() {
+async function saveForm() {
   const plainSections = {};
 
   for (const sectionKey in formState.sections) {
@@ -50,10 +52,10 @@ async function showResult() {
 
   formService.saveForm({
     id: formId,
-    structure: finalData
+    structure: finalData,
   });
-  
-  toast('Form saved succesfully!');
+
+  $toast.success('Form saved succesfully!');
   router.push('/');
 }
 </script>
@@ -72,7 +74,7 @@ async function showResult() {
     <hr />
   </div>
 
-  <button class="btn btn-primary" @click="showResult">Save</button>
+  <button class="btn btn-primary" @click="saveForm">Save</button>
 </template>
 
 <style scoped>

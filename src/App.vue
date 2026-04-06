@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { Toaster } from 'vue-sonner';
+import { VueToast } from '@rosadorito/vue-toast';
 </script>
 
 <template>
-  <Toaster />
+  <VueToast />
   <RouterView></RouterView>
 </template>
 

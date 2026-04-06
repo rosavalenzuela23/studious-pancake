@@ -16,6 +16,10 @@ type DynamicSections = {
   [key in `$${number}`]: FormSection;
 };
 
+type DynamicResponse = {
+  [key in string]: any;
+};
+
 type FormStructure = {
   name: string;
   sections: DynamicSections;
@@ -24,7 +28,7 @@ type FormStructure = {
 type FormModel = {
   id: string;
   structure: FormStructure;
-  responses?: any[];
+  responses?: DynamicResponse[];
 };
 
 export type { DynamicSections, FormInput, FormModel, FormSection, FormStructure };

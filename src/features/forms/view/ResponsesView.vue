@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import type { FormModel } from '@/dtos/form';
-import FormService from '@/services/form.service';
+import type { FormModel } from '@/features/forms/dtos/form';
+import FormService from '@/features/forms/services/form.service';
 import { container } from 'tsyringe';
 import { reactive } from 'vue';
 import { useRoute } from 'vue-router';

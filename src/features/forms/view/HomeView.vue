@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import type { FormModel } from '@/dtos/form';
-import FormService from '@/services/form.service';
+import type { FormModel } from '@/features/forms/dtos/form';
+import FormService from '@/features/forms/services/form.service';
 import { useToast } from '@rosadorito/vue-toast';
 import { container } from 'tsyringe';
 import { reactive } from 'vue';
@@ -30,7 +30,11 @@ function handleDeleteAction(form: FormModel) {
 <template>
   Welcome to report filler!!!
   <br />
-  <RouterLink to="/crear-reporte">
+  <RouterLink
+    :to="{
+      name: 'form:new',
+    }"
+  >
     <button class="btn btn-primary">Crear reporte</button>
   </RouterLink>
 
@@ -38,16 +42,16 @@ function handleDeleteAction(form: FormModel) {
     <div class="card" v-for="form in formRefs">
       <div class="card-body">
         <div class="card-title">
-          <router-link :to="{ name: 'report-filing', params: { reporteId: form.id } }">
+          <RouterLink :to="{ name: 'form:fill', params: { reporteId: form.id } }">
             {{ form.structure.name }}
-          </router-link>
+          </RouterLink>
         </div>
         <div class="card-text">
           <p v-if="form.responses">
             Con {{ form.responses.length }} respuesta(s)
             <RouterLink
               :to="{
-                name: 'responses',
+                name: 'form:responses',
                 params: {
                   formId: form.id,
                 },

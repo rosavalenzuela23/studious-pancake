@@ -1,9 +1,9 @@
 <script lang="ts" setup>
-import EditableText from '@/componets/EditableText.vue';
-import SectionComponent from '@/componets/SectionComponent.vue';
-import type { FormStructure } from '@/dtos/form';
-import FormService from '@/services/form.service';
-import HasherService from '@/services/hasher.service';
+import type { FormStructure } from '@/features/forms/dtos/form';
+import FormService from '@/features/forms/services/form.service';
+import HasherService from '@/features/forms/services/hasher.service';
+import EditableText from '@features/forms/componets/EditableText.vue';
+import SectionComponent from '@features/forms/componets/SectionComponent.vue';
 import { useToast } from '@rosadorito/vue-toast';
 import { container } from 'tsyringe';
 import { reactive, ref } from 'vue';
@@ -56,7 +56,9 @@ async function saveForm() {
   });
 
   $toast.success('Form saved succesfully!');
-  router.push('/');
+  router.push({
+    name: "forms:home"
+  });
 }
 </script>
 

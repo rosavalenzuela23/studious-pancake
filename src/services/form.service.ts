@@ -1,6 +1,6 @@
-import updateStorage from '@/decorators/update-storage.decorator';
-import type { FormModel } from '@/dtos/form';
-import { STORAGE_NAMES } from '@/utils/forms-enums';
+import updateStorage from '@/features/forms/decorators/update-storage.decorator';
+import type { FormModel } from '@/features/forms/dtos/form';
+import { STORAGE_NAMES } from '@/features/forms/utils/forms-enums';
 import { singleton } from 'tsyringe';
 
 @singleton()

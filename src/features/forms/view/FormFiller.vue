@@ -1,13 +1,14 @@
 <script lang="ts" setup>
-import FormService from '@/services/form.service';
-import HasherService from '@/services/hasher.service';
+import FormService from '@/features/forms/services/form.service';
+import HasherService from '@/features/forms/services/hasher.service';
+import { useToast } from '@rosadorito/vue-toast';
 import { container } from 'tsyringe';
 import { reactive } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { toast } from 'vue-sonner';
 
 const $route = useRoute();
 const $router = useRouter();
+const $toast = useToast();
 
 const formService = container.resolve(FormService);
 const hashService = container.resolve(HasherService);
@@ -15,7 +16,7 @@ const hashService = container.resolve(HasherService);
 const form = formService.getFormWithId($route.params.reporteId);
 
 if (!form) {
-  toast.error("The form doesn't exists");
+  $toast.error("The form doesn't exists");
   $router.back();
 }
 
@@ -33,7 +34,7 @@ async function saveResponse(event: SubmitEvent) {
   });
 
   formService.saveResponse(form!.id, plainObject);
-  toast.success('Respuesta guardada de manera correcta');
+  $toast.success('Respuesta guardada de manera correcta');
   $router.push({
     name: 'home',
   });

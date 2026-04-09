@@ -1,4 +1,4 @@
-import FormService from '@/services/form.service';
+import FormService from '@/features/forms/services/form.service';
 import { container } from 'tsyringe';
 
 export default function updateStorage() {

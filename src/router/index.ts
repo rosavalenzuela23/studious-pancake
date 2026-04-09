@@ -1,28 +1,28 @@
-import HomeView from '@/view/HomeView.vue';
+import HomeView from '@/features/forms/view/HomeView.vue';
 import { createRouter, createWebHashHistory } from 'vue-router';
 
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
   routes: [
     {
-      path: '/',
-      name: 'home',
+      path: '/forms',
+      name: 'forms:home',
       component: HomeView,
     },
     {
-      path: '/crear-reporte',
-      name: 'form-creation',
-      component: () => import('@/view/CreateForm.vue'),
+      path: '/forms/new',
+      name: 'form:new',
+      component: () => import('@/features/forms/view/CreateForm.vue'),
     },
     {
-      path: '/llenar-reporte/:reporteId',
-      name: 'report-filing',
-      component: () => import('@/view/FormFiller.vue'),
+      path: '/forms/:reporteId/fill',
+      name: 'form:fill',
+      component: () => import('@/features/forms/view/FormFiller.vue'),
     },
     {
-      path: '/responses/:formId',
-      name: 'responses',
-      component: () => import('@/view/ResponsesView.vue'),
+      path: '/forms/:formId/responses',
+      name: 'form:responses',
+      component: () => import('@/features/forms/view/ResponsesView.vue'),
     },
   ],
 });

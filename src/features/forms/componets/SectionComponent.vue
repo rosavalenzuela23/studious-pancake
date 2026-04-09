@@ -19,7 +19,7 @@
     </label>
     <div class="dropdown">
       <button class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown">Tipo</button>
-      <ul class="dropdown-menu" @click="e => changeInputType(e, input.uuid)">
+      <ul class="dropdown-menu" @click="(e) => changeInputType(e, input.uuid)">
         <li class="dropdown-item" data-x-value="text">Texto</li>
         <li class="dropdown-item" data-x-value="date">Fecha</li>
       </ul>
@@ -29,7 +29,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { FormInput, FormSection } from '@/dtos/form';
+import type { FormInput, FormSection } from '@/features/forms/dtos/form';
 import { reactive, toRaw } from 'vue';
 import EditableText from './EditableText.vue';
 
@@ -45,7 +45,7 @@ const sectionState = reactive<FormSection>({
 function getInputReferenceWithUuid(uuid: string) {
   for (const field in sectionState.fields) {
     if (sectionState.fields[field].uuid !== uuid) continue;
-    return sectionState.fields[field]
+    return sectionState.fields[field];
   }
 }
 
